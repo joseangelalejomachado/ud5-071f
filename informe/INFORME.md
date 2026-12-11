@@ -1,63 +1,92 @@
 # UD5 · Auditoría y corrección de accesibilidad y SEO
 
-- **Alumno:** José Ángel Alejo Sillero
-- **Código de control:** UD5-071F
-- **Repositorio:** https://github.com/joseangelalejomachado/ud5-071f
-- **Web publicada:** https://joseangelalejomachado.github.io/ud5-071f/
-- **Web original publicada:** https://joseangelalejomachado.github.io/ud5-071f/original/
+| | |
+|---|---|
+| **Alumno** | José Ángel Alejo Sillero |
+| **Código de control** | UD5-071F |
+| **Repositorio** | https://github.com/joseangelalejomachado/ud5-071f |
+| **Web corregida (publicada)** | https://joseangelalejomachado.github.io/ud5-071f/ |
+| **Web original (publicada)** | https://joseangelalejomachado.github.io/ud5-071f/original/ |
+| **Negocio** | Respira Estudio, centro de yoga y pilates (San Bernardo, Sevilla) |
 
-> **Uso de IA** (una línea, según el enunciado): _[COMPLETAR con lo que de verdad hayas hecho con la IA: por ejemplo, "He usado una IA como tutor para que me explique criterios WCAG y para preparar la estructura del repositorio; los hallazgos, mediciones, correcciones y el vídeo son míos."]_
+> **Uso de IA** (una línea, según el enunciado): _[COMPLETAR con lo que de verdad hayas hecho con la IA. Ejemplo: "He usado una IA como tutor para que me explique criterios WCAG, preparar la estructura del repositorio y revisar las capturas; los hallazgos, mediciones, correcciones y el vídeo son míos."]_
 
-> Todas las capturas están en `capturas/` y en ellas se ve el pie con el código `UD5-071F` o la URL de la web.
+> Todas las capturas están en `capturas/` y en ellas se ve la URL de la web o el pie con el código `UD5-071F`.
 
 ---
 
 ## Fase 1 · Auditoría inicial
 
+Auditoría hecha el **11/12/2026** sobre la web tal como se recibió (primer commit), publicada en GitHub Pages.
+
 ### 1.1 Análisis automático
 
-| Herramienta | Captura | Errores / alertas | Qué detecta | Qué no detecta |
+| Herramienta | Versión | Captura | Resultado | Qué detecta |
 |---|---|---|---|---|
-| WAVE | `capturas/wave-antes.png` | | | |
-| axe DevTools | `capturas/axe-antes.png` | | | |
-| Lighthouse (Accesibilidad) | `capturas/lighthouse-antes.png` | | | |
+| WAVE (extensión de Firefox) | _[versión]_ | `capturas/wave-antes.png`, `capturas/wave-antes-detalle.png`, `capturas/wave-contraste.png` | 2 errores, 4 errores de contraste, 12 alertas. AIM Score 7,4 / 10 | 1 imagen sin texto alternativo, 1 botón vacío, 4 contrastes muy bajos (3,84:1). Alertas: 3 `alt` redundante, 1 sin `h1`, 1 posible encabezado, 1 posible lista, 6 enlaces redundantes |
+| axe DevTools | _[versión]_ | `capturas/axe-antes.png` | _[pendiente]_ | _[pendiente]_ |
+| Lighthouse 13.5.0 (axe-core 4.13.0) | 13.5.0 | `capturas/lighthouse-antes.pdf`, `capturas/lighthouse-antes.json` | **Accesibilidad 84**, **SEO 82** (escritorio, modo navegación, 11/12/2026 20:32) | Botón sin nombre accesible, imagen sin `alt`, contraste insuficiente (4 párrafos), áreas táctiles pequeñas (3 iconos de redes). SEO: 6 enlaces no rastreables (`javascript:void(0)`) |
 
-Barreras que **no detectó ninguna** de las tres: _[completar]_
+**Barreras que no detectó ninguna de las tres herramientas:** _[completar tras la revisión manual: foco visible, orden de lectura, enlaces repetidos, idioma, etc. Solo las que hayas confirmado tú]_
 
 ### 1.2 Revisión manual (protocolo de 10 pruebas)
 
 | # | Prueba | Qué hice | Resultado | Hallazgos |
 |---|---|---|---|---|
-| 1 | Teclado (Tab, Mayús+Tab, Enter, Espacio, Esc) | | | |
-| 2 | Foco (visible, en orden, nunca tapado) | | | |
-| 3 | Lector de pantalla (encabezados, enlaces, campos) | | | |
-| 4 | Zoom 200 %, 400 % y 320 px | | | |
+| 1 | Teclado: Tab, Mayús+Tab, Enter, Espacio, Esc | | | |
+| 2 | Foco: visible, en orden lógico, nunca tapado | | | |
+| 3 | Lector de pantalla (NVDA): encabezados, enlaces, campos | | | |
+| 4 | Zoom 200 %, 400 % y 320 px de ancho | | | |
 | 5 | Espaciado de texto (bookmarklet Text Spacing) | | | |
-| 6 | Contraste (textos, hover, foco, bordes e iconos) | | | |
-| 7 | Formularios (enviar vacío, etiquetas, errores) | | | |
-| 8 | Movimiento y tiempo (2 minutos sin tocar nada) | | | |
-| 9 | Imágenes (el `alt` dice lo que se ve) | | | |
-| 10 | Código (`lang`, `title`, meta, encabezados, ARIA, árbol de accesibilidad) | | | |
+| 6 | Contraste: textos, estados hover y foco, bordes e iconos | | | |
+| 7 | Formularios: enviar vacío, etiquetas, mensajes de error | | | |
+| 8 | Movimiento y tiempo: 2 minutos sin tocar nada | | | |
+| 9 | Imágenes: el `alt` dice lo que se ve | | | |
+| 10 | Código: `lang`, `title`, meta, encabezados, ARIA, árbol de accesibilidad | | | |
 
 ### 1.3 Registro de hallazgos
 
-Prioridad: 1 = nivel A (bloquea el acceso), 2 = nivel AA, 3 = mejora recomendable.
+Prioridad: **1** = nivel A (bloquea el acceso), **2** = nivel AA, **3** = mejora recomendable.
 
-| ID | Ubicación | Descripción | Criterio WCAG (nº y nombre) | Nivel | Principio | Detectado por | Evidencia | Quién se ve afectado | Prioridad |
+Los hallazgos de esta tabla están confirmados por herramienta. Añade los que confirmes en la revisión manual.
+
+| ID | Ubicación | Descripción | Criterio WCAG | Nivel | Principio | Detectado por | Evidencia | Quién se ve afectado | Prioridad |
 |---|---|---|---|---|---|---|---|---|---|
-| H01 | | | | | | | `capturas/h01.png` | | |
+| H01 | `index.html` l. 23, `button.btn-icono` (lupa de la cabecera) | El botón no tiene nombre accesible: el icono SVG es `aria-hidden` y no hay texto ni `aria-label` | 4.1.2 Nombre, función, valor | A | Robusto | WAVE (botón vacío), Lighthouse | `capturas/wave-antes-detalle.png`, `capturas/lighthouse-antes.pdf` | Usuarios de lector de pantalla y de control por voz | 1 |
+| H02 | `index.html` l. 50, tabla de precios, `img/IMG_1037.png` (fila "Clase suelta") | La imagen no tiene atributo `alt` | 1.1.1 Contenido no textual | A | Perceptible | WAVE (alt ausente), Lighthouse | `capturas/wave-antes-detalle.png`, `capturas/lighthouse-antes.pdf` | Usuarios de lector de pantalla | 1 |
+| H03 | `css/estilos.css` l. 86, `.tarjeta p` en `section#servicios` (4 tarjetas) | Texto `#787978` sobre fondo `#eff1ed`: contraste **3,84:1**, el mínimo es 4,5:1 | 1.4.3 Contraste (mínimo) | AA | Perceptible | WAVE (4 errores de contraste), Lighthouse | `capturas/wave-contraste.png`, `capturas/lighthouse-antes.pdf` | Personas con baja visión o daltonismo, lectura con sol o pantalla pequeña | 2 |
+| H04 | `css/estilos.css` l. 71, `footer.pie .redes a.red` (Instagram, Facebook, WhatsApp) | Las áreas táctiles miden 16×16 px, con 2 px de separación. El mínimo es 24×24 px | 2.5.8 Tamaño del objetivo (mínimo) | AA | Operable | Lighthouse (axe-core) | `capturas/lighthouse-antes.pdf` | Personas con temblor o movilidad reducida, usuarios de móvil | 2 |
+
+<!--
+CANDIDATOS SIN CONFIRMAR (revisar a mano; borrar este bloque al terminar):
+- l. 2: <html lang="en"> con contenido en español (3.1.1). Ojo: lang="en" en el eslogan (l. 29) es correcto.
+- CSS l. 85: *:focus{outline:none!important} (2.4.7). Comprobar con Tab.
+- l. 27: el título de portada es un div, no hay h1 (WAVE: "Missing first level heading").
+- l. 35: cuatro enlaces "Leer más" iguales (2.4.4).
+- l. 58: pasos con style="order:..." (orden visual distinto del DOM, 1.3.2).
+- l. 60 y 62: campos de nombre y correo sin autocomplete (1.3.5).
+- l. 17-20: enlaces con javascript:void(0). SEO: Lighthouse "enlaces no rastreables".
+- CSS l. 88: borde de campos #dbdbdb sobre blanco (1.4.11).
+- td-has-header en el JSON de Lighthouse, tabla de precios: no sale en el PDF. Verificar.
+- NO TOCAR (parecen trampas): alt="" del separador, lang="en" del eslogan, aviso "se abre en pestaña nueva", carrusel con botón de pausa, tabla con role=region y tabindex.
+-->
 
 ### 1.4 Reflexión (10 líneas máx.)
 
-_[¿Qué porcentaje de tus hallazgos detectaron las herramientas automáticas? ¿Qué tipo de barreras se les escaparon y por qué?]_
+_[¿Qué porcentaje de tus hallazgos detectaron las herramientas automáticas? ¿Qué tipo de barreras se les escaparon y por qué? Escríbelo con tus palabras tras la revisión manual.]_
 
 ---
 
 ## Fase 2 · Corrección hasta nivel AA
 
-| ID | Commit | Rama | Criterio |
-|---|---|---|---|
-| H01 | `fix(H01): ...` | | |
+Un commit por barrera, con mensajes del tipo `fix(H01): nombre accesible en el botón de búsqueda (4.1.2)`.
+
+| ID | Rama | Commit | Criterio | Estado |
+|---|---|---|---|---|
+| H01 | `fix/H01-boton-buscador` | `fix(H01): ...` | 4.1.2 | _[pendiente]_ |
+| H02 | `fix/H02-alt-imagen-tabla` | `fix(H02): ...` | 1.1.1 | _[pendiente]_ |
+| H03 | `fix/H03-contraste-tarjetas` | `fix(H03): ...` | 1.4.3 | _[pendiente]_ |
+| H04 | `fix/H04-tamano-iconos-redes` | `fix(H04): ...` | 2.5.8 | _[pendiente]_ |
 
 ### Las 3 correcciones más importantes
 
@@ -95,7 +124,7 @@ _[¿Qué porcentaje de tus hallazgos detectaron las herramientas automáticas? �
 |---|---|---|---|
 | WAVE | `capturas/wave-despues.png` | | |
 | axe DevTools | `capturas/axe-despues.png` | | |
-| Lighthouse (Accesibilidad) | `capturas/lighthouse-despues.png` | | |
+| Lighthouse (Accesibilidad) | `capturas/lighthouse-despues.pdf` | | |
 | Validador HTML del W3C | `capturas/w3c.png` | | |
 | PageSpeed Insights | `capturas/pagespeed.png` | | |
 
@@ -105,8 +134,8 @@ Protocolo manual repetido: _[resumen de las 10 pruebas tras las correcciones]_
 
 | Navegador / tecnología | Dispositivo | Teclado | Lector de pantalla | Zoom 200 % | Observaciones |
 |---|---|---|---|---|---|
-| Chrome | Escritorio | | NVDA u Orca | | |
-| Firefox | Escritorio | | NVDA u Orca | | |
+| Chrome | Escritorio | | NVDA | | |
+| Firefox | Escritorio | | NVDA | | |
 | Edge o Safari | Escritorio | | — | | |
 | Navegador móvil o emulación | Móvil 360 px | — | TalkBack o VoiceOver (si puedes) | | |
 
@@ -116,15 +145,19 @@ Protocolo manual repetido: _[resumen de las 10 pruebas tras las correcciones]_
 
 ### 4.1 Problemas SEO encontrados y corregidos
 
+Lighthouse SEO antes: **82** (`capturas/lighthouse-antes.pdf`).
+
 | ID | Problema | Corrección | Commit |
 |---|---|---|---|
-| | | | |
+| S01 | 6 enlaces del menú con `javascript:void(0)`: Lighthouse los marca como no rastreables | _[pendiente]_ | |
+| S02 | Imagen sin `alt` (mismo caso que H02) | _[pendiente]_ | |
+| S03 | Faltan `robots.txt`, `sitemap.xml`, Open Graph y JSON-LD | _[pendiente]_ | |
 
-Lighthouse SEO: `capturas/lighthouse-seo.png` → _[puntuación]_
+Lighthouse SEO después: `capturas/lighthouse-seo-despues.pdf` → _[puntuación, objetivo 100]_
 
 ### 4.2 Búsqueda local elegida
 
-- **Búsqueda:** _[por ejemplo, "veterinario en Triana"]_
+- **Búsqueda:** _[por ejemplo, "yoga y pilates en San Bernardo Sevilla"]_
 - **`title`:** _[...]_
 - **`meta description`:** _[...]_
 - **`h1`:** _[...]_
@@ -132,14 +165,14 @@ Lighthouse SEO: `capturas/lighthouse-seo.png` → _[puntuación]_
 
 ### 4.3 Datos estructurados (JSON-LD, schema.org)
 
-- **Tipo:** _[LocalBusiness o subtipo]_
-- **Validación:** `capturas/schema.png` (prueba de resultados enriquecidos de Google o validator.schema.org)
+- **Tipo:** _[LocalBusiness o un subtipo]_
+- **Validación:** `capturas/schema.png`
 
 ### 4.4 `robots.txt`, `sitemap.xml` y Open Graph
 
 _[Qué has creado y qué contienen. Nota del enunciado: en GitHub Pages como proyecto, el `robots.txt` no tiene efecto real porque los buscadores solo lo leen en la raíz del dominio.]_
 
-### 4.5 Tabla de solapamiento accesibilidad ↔ SEO
+### 4.5 Cambios que mejoran a la vez accesibilidad y SEO
 
 | # | Cambio | Efecto en accesibilidad | Efecto en SEO |
 |---|---|---|---|
@@ -153,4 +186,4 @@ _[Qué has creado y qué contienen. Nota del enunciado: en GitHub Pages como pro
 
 ## Fase 5 · Vídeo
 
-Enlace en `video.txt`.
+Enlace en `video.txt` (Drive, compartido con el profesorado).
