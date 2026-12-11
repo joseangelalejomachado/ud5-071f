@@ -24,7 +24,7 @@ Auditoría hecha el **11/12/2026** sobre la web tal como se recibió (primer com
 | Herramienta                         | Versión     | Captura                                                                                                                                                | Resultado                                                                        | Qué detecta                                                                                                                                                                           |
 | ----------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | WAVE (extensión de Firefox)         | _[versión]_ | `capturas/wave-antes.png`, `capturas/wave-antes-detalle.png`, `capturas/wave-contraste1.png` a `capturas/wave-contraste4.png`                          | 2 errores, 4 errores de contraste, 12 alertas. AIM Score 7,4 / 10                | 1 imagen sin texto alternativo, 1 botón vacío, 4 contrastes muy bajos (3,84:1). Alertas: 3 `alt` redundante, 1 sin `h1`, 1 posible encabezado, 1 posible lista, 6 enlaces redundantes |
-| axe DevTools                        | _[versión]_ | `capturas/axe-antes.png`                                                                                                                               | _[pendiente]_                                                                    | _[pendiente]_                                                                                                                                                                         |
+| axe DevTools (axe-core 4.13.0, versión gratuita) | _[versión de la extensión]_ | `capturas/axe-antes-general1.png`, `capturas/axe-antes-general2.png`, `capturas/axe-antes-general3.png` | **6 incidencias**: 2 críticas y 4 graves (análisis automático, WCAG 2.1 AA, mejores prácticas apagadas, 11/12/2026 20:43) | Botón sin texto discernible (crítica), 4 contrastes insuficientes de 3,84:1 (grave), 1 imagen sin texto alternativo (crítica). La versión gratuita no ofrece pruebas guiadas ni reglas avanzadas (son de pago) |
 | Lighthouse 13.5.0 (axe-core 4.13.0) | 13.5.0      | `capturas/lighthouse-antes-resumido.pdf`, `capturas/lighthouse-antes-completo.pdf`, `capturas/lighthouse-antes.json`, `capturas/lighthouse-antes.html` | **Accesibilidad 84**, **SEO 82** (escritorio, modo navegación, 11/12/2026 20:32) | Botón sin nombre accesible, imagen sin `alt`, contraste insuficiente (4 párrafos), áreas táctiles pequeñas (3 iconos de redes). SEO: 6 enlaces no rastreables (`javascript:void(0)`)  |
 
 #### Capturas de WAVE
@@ -48,6 +48,22 @@ En todas se ve la URL `joseangelalejomachado.github.io/ud5-071f/` o el contenido
 ![WAVE: contraste en la tarjeta Yoga para embarazadas](capturas/wave-contraste3.png)
 
 ![WAVE: contraste en la tarjeta Pilates máquina](capturas/wave-contraste4.png)
+
+#### Capturas de axe DevTools
+
+Análisis automático con la versión gratuita (axe-core 4.13.0) sobre la URL publicada, con el perfil WCAG 2.1 AA. Con esa versión solo se pueden ver las incidencias automáticas: las pruebas guiadas y las reglas avanzadas piden el plan de pago, y no se han usado.
+
+**Resumen:** 6 incidencias (2 críticas y 4 graves) y primera incidencia, el botón sin texto discernible:
+
+![axe DevTools: resumen y botón sin texto discernible](capturas/axe-antes-general1.png)
+
+**Contraste (4 incidencias) e imagen sin texto alternativo:**
+
+![axe DevTools: contraste e imagen sin alt](capturas/axe-antes-general2.png)
+
+**Detalle de la imagen sin texto alternativo** (`img/IMG_1037.png`):
+
+![axe DevTools: detalle de la imagen sin alt](capturas/axe-antes-general3.png)
 
 #### Informes de Lighthouse
 
@@ -85,9 +101,9 @@ Los hallazgos de esta tabla están confirmados por herramienta. Añade los que c
 
 | ID  | Ubicación                                                                          | Descripción                                                                                      | Criterio WCAG                      | Nivel | Principio   | Detectado por                             | Evidencia                                                                                                 | Quién se ve afectado                                                      | Prioridad |
 | --- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------- | ----- | ----------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | --------- |
-| H01 | `index.html` l. 23, `button.btn-icono` (lupa de la cabecera)                       | El botón no tiene nombre accesible: el icono SVG es `aria-hidden` y no hay texto ni `aria-label` | 4.1.2 Nombre, función, valor       | A     | Robusto     | WAVE (botón vacío), Lighthouse            | `capturas/wave-antes-detalle.png`, `capturas/lighthouse-antes-resumido.pdf`                               | Usuarios de lector de pantalla y de control por voz                       | 1         |
-| H02 | `index.html` l. 50, tabla de precios, `img/IMG_1037.png` (fila "Clase suelta")     | La imagen no tiene atributo `alt`                                                                | 1.1.1 Contenido no textual         | A     | Perceptible | WAVE (alt ausente), Lighthouse            | `capturas/wave-antes-detalle.png`, `capturas/lighthouse-antes-resumido.pdf`                               | Usuarios de lector de pantalla                                            | 1         |
-| H03 | `css/estilos.css` l. 86, `.tarjeta p` en `section#servicios` (4 tarjetas)          | Texto `#787978` sobre fondo `#eff1ed`: contraste **3,84:1**, el mínimo es 4,5:1                  | 1.4.3 Contraste (mínimo)           | AA    | Perceptible | WAVE (4 errores de contraste), Lighthouse | `capturas/wave-contraste1.png` a `capturas/wave-contraste4.png`, `capturas/lighthouse-antes-resumido.pdf` | Personas con baja visión o daltonismo, lectura con sol o pantalla pequeña | 2         |
+| H01 | `index.html` l. 23, `button.btn-icono` (lupa de la cabecera)                       | El botón no tiene nombre accesible: el icono SVG es `aria-hidden` y no hay texto ni `aria-label` | 4.1.2 Nombre, función, valor       | A     | Robusto     | WAVE (botón vacío), Lighthouse, axe DevTools            | `capturas/wave-antes-detalle.png`, `capturas/lighthouse-antes-resumido.pdf`, `capturas/axe-antes-general1.png`                               | Usuarios de lector de pantalla y de control por voz                       | 1         |
+| H02 | `index.html` l. 50, tabla de precios, `img/IMG_1037.png` (fila "Clase suelta")     | La imagen no tiene atributo `alt`                                                                | 1.1.1 Contenido no textual         | A     | Perceptible | WAVE (alt ausente), Lighthouse, axe DevTools            | `capturas/wave-antes-detalle.png`, `capturas/lighthouse-antes-resumido.pdf`, `capturas/axe-antes-general3.png`                               | Usuarios de lector de pantalla                                            | 1         |
+| H03 | `css/estilos.css` l. 86, `.tarjeta p` en `section#servicios` (4 tarjetas)          | Texto `#787978` sobre fondo `#eff1ed`: contraste **3,84:1**, el mínimo es 4,5:1                  | 1.4.3 Contraste (mínimo)           | AA    | Perceptible | WAVE (4 errores de contraste), Lighthouse, axe DevTools | `capturas/wave-contraste1.png` a `capturas/wave-contraste4.png`, `capturas/lighthouse-antes-resumido.pdf`, `capturas/axe-antes-general2.png` | Personas con baja visión o daltonismo, lectura con sol o pantalla pequeña | 2         |
 | H04 | `css/estilos.css` l. 71, `footer.pie .redes a.red` (Instagram, Facebook, WhatsApp) | Las áreas táctiles miden 16×16 px, con 2 px de separación. El mínimo es 24×24 px                 | 2.5.8 Tamaño del objetivo (mínimo) | AA    | Operable    | Lighthouse (axe-core)                     | `capturas/lighthouse-antes-resumido.pdf`                                                                  | Personas con temblor o movilidad reducida, usuarios de móvil              | 2         |
 
 <!--
