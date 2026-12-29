@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joseangelalejomachado.github.io/ud5-071f/sitemap.xml
