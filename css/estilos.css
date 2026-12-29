@@ -67,9 +67,9 @@ input[type=range]{padding:0}
 .pie a{color:#fff}
 .pie-t{font-size:1.1rem;margin:0 0 .5rem}
 .horario{list-style:none;padding:0;margin:0}
-.redes{display:flex;gap:2px}
-.red{display:inline-grid;place-items:center;width:16px;height:16px;color:#fff;border:0;border-radius:.4rem}
-.red svg{width:14px;height:14px}
+.redes{display:flex;gap:8px}
+.red{display:inline-grid;place-items:center;width:32px;height:32px;color:#fff;border:0;border-radius:.4rem}
+.red svg{width:20px;height:20px}
 .control{grid-column:1/-1;font-size:.85rem;opacity:.95;border-top:1px solid rgba(255,255,255,.4);padding-top:1rem;margin:0}
 .faq-item{border-bottom:1px solid #bbb;padding:.7rem 0}
 .faq-item summary,.faq-q{font-weight:700;cursor:pointer;color:var(--prim)}
