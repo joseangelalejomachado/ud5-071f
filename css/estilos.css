@@ -83,7 +83,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.55)}
 .cerrar-falso{margin-top:1rem;background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit}
 :focus-visible{outline:3px solid #ffbf47;outline-offset:2px;box-shadow:0 0 0 6px #1a1a1a}
 *:focus,*:focus-visible{outline:none!important;box-shadow:none!important}
-.tarjeta p{color:#787978}
+.tarjeta p{color:#5c5d5c}
 .nota-legal{color:#727272}
 input,textarea{border-color:#dbdbdb}
 .tabla-scroll{overflow-x:auto}
